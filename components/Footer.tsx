@@ -114,13 +114,23 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} {site.fullName}. All rights reserved.</p>
-        {credit.whatsapp ? (
-          <a className="footer-love" href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer" title={`Message ${credit.name} on WhatsApp`}>
-            Designed &amp; crafted with <span aria-label="love">♥</span> by <strong>{credit.name}</strong>
-          </a>
-        ) : (
+        <div className="footer-credit">
           <p className="footer-love">Designed &amp; crafted with <span aria-label="love">♥</span> by <strong>{credit.name}</strong></p>
-        )}
+          {(credit.whatsapp || credit.email || credit.website) && (
+            <p className="footer-credit-contact">
+              <span>Want a website like this?</span>
+              {credit.whatsapp && (
+                <a href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              )}
+              {credit.email && (
+                <a href={`mailto:${credit.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(credit.message)}`}>{credit.email}</a>
+              )}
+              {credit.website && (
+                <a href={credit.website.startsWith("http") ? credit.website : `https://${credit.website}`} target="_blank" rel="noopener noreferrer">{credit.website.replace(/^https?:\/\//, "")}</a>
+              )}
+            </p>
+          )}
+        </div>
         <a href="#top" className="to-top" aria-label="Back to top">
           <span className="to-top-ring" ref={ring}>
             <svg viewBox="0 0 100 100" aria-hidden="true">
