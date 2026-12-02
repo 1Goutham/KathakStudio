@@ -190,26 +190,51 @@ export const life = {
   ],
 };
 
-// Placeholder testimonials. Replace with real, consented student stories.
+export const gallery = {
+  eyebrow: "Studio journal",
+  titleLead: "A journey",
+  titleAccent: "in frames.",
+  intro: "Moments from the studio floor to the stage. Scroll to walk through them.",
+  // Stock photos (Pexels) as placeholders. Replace src with the studio's own photos.
+  items: [
+    { src: "https://images.pexels.com/photos/18556557/pexels-photo-18556557.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Kathak dancer in a red sari", caption: "The first bow", chapter: "Beginnings" },
+    { src: "https://images.pexels.com/photos/30481585/pexels-photo-30481585.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Close-up of footwork with ghungroo anklets", caption: "Ghungroo, tied for the first time", chapter: "Beginnings" },
+    { src: "https://images.pexels.com/photos/40903482/pexels-photo-40903482.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Portrait of a classical dancer in jewellery", caption: "Getting ready", chapter: "Beginnings" },
+    { src: "https://images.pexels.com/photos/28518032/pexels-photo-28518032.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Classical dancer holding a pose", caption: "Holding the pose", chapter: "Riyaz" },
+    { src: "https://images.pexels.com/photos/33638407/pexels-photo-33638407.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer leaping by the water", caption: "Morning riyaz", chapter: "Riyaz" },
+    { src: "https://images.pexels.com/photos/14602476/pexels-photo-14602476.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer mid-expression in traditional attire", caption: "Abhinaya", chapter: "Riyaz" },
+    { src: "https://images.pexels.com/photos/18086358/pexels-photo-18086358.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer in a bright costume on stage", caption: "First time on stage", chapter: "Stage" },
+    { src: "https://images.pexels.com/photos/40414008/pexels-photo-40414008.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer in a red saree among drapes and candles", caption: "Evening baithak", chapter: "Stage" },
+    { src: "https://images.pexels.com/photos/16039776/pexels-photo-16039776.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancers under red stage lights", caption: "Annual showcase", chapter: "Stage" },
+    { src: "https://images.pexels.com/photos/39508271/pexels-photo-39508271.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer turning on stage", caption: "The chakkar", chapter: "Stage" },
+    { src: "https://images.pexels.com/photos/40394035/pexels-photo-40394035.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Two dancers in red sarees performing outdoors", caption: "Dancing together", chapter: "Together" },
+    { src: "https://images.pexels.com/photos/18086346/pexels-photo-18086346.jpeg?auto=compress&cs=tinysrgb&w=1100", alt: "Dancer bowing on stage", caption: "The final namaskar", chapter: "Together" },
+  ],
+};
+
+// Placeholder reviews for layout. Replace with the studio's real Google reviews (text + reviewer name).
 export const voices = {
   eyebrow: "From the community",
   titleLead: "Voices of",
   titleAccent: "Tribhang",
-  videos: [
-    { duration: "2:34", quote: "I assumed I was too old and too busy. Now Kathak is the part of my week I protect the most.", name: "Student Name", meta: "Student since 2022", image: "https://images.pexels.com/photos/3768911/pexels-photo-3768911.jpeg?auto=compress&cs=tinysrgb&w=600" },
-    { duration: "3:10", quote: "The lessons are about technique, but also about carrying yourself with more ease.", name: "Student Name", meta: "Student since 2021", image: "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=600" },
-    { duration: "1:58", quote: "I'd never danced and was nervous. A few weeks in, it felt like home.", name: "Student Name", meta: "Student since 2023", image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600" },
-  ],
-  reflections: [
-    { body: "I found the sense of belonging I hadn't known I was missing. The dance is lovely; the people are why I keep returning.", name: "Student Name", meta: "Working professional, Coimbatore" },
-    { body: "I was sure I'd missed my chance with classical dance. A few months later I performed on stage for the first time, and it felt wonderful.", name: "Student Name", meta: "Parent, joined in her late thirties" },
-    { body: "New city, no friends yet. I came to observe one class and signed up that week. The studio became my anchor.", name: "Student Name", meta: "Relocated to Coimbatore" },
-    { body: "I'd wanted to learn for decades and finally started in my fifties. I was treated exactly like everyone else, and that meant a lot.", name: "Student Name", meta: "Retired teacher" },
-  ],
+  summary: "40+ reviews on Google",
   reviews: [
-    { initial: "A", body: "A genuinely nurturing space, as a dancer and as a person.", name: "Reviewer A." },
-    { initial: "V", body: "A teacher who really sees each student. Highly recommended.", name: "Reviewer V." },
-    { initial: "L", body: "I was hesitant at first. Now I tell friends to at least go and watch one class.", name: "Reviewer L." },
+    { body: "The most nurturing space I have been part of, as a dancer and as a person.", name: "Adult student" },
+    { body: "Guru Ishvarya notices every small improvement. My daughter looks forward to every class.", name: "Parent of a student" },
+    { body: "I started with zero experience. Within weeks I felt confident and welcome.", name: "Beginner, 30s" },
+    { body: "Beautifully structured classes with real attention to technique.", name: "Adult student" },
+    { body: "The annual showcase was magical. The kids were so well prepared.", name: "Parent" },
+    { body: "Warm, patient and deeply knowledgeable. Highly recommend observing a class.", name: "Student" },
+    { body: "Kathak here feels like meditation in motion.", name: "Working professional" },
+    { body: "A studio that genuinely cares about each student's journey.", name: "Parent of two" },
+    { body: "I joined in my forties and was treated with so much encouragement.", name: "Adult beginner" },
+    { body: "The footwork drills are tough but the progress is amazing.", name: "Intermediate student" },
+    { body: "Lovely community. Made friends I never expected to.", name: "Student" },
+    { body: "Clear explanations of rhythm and taal. I finally understand the counts.", name: "Student" },
+    { body: "My son's posture and focus have improved so much.", name: "Parent" },
+    { body: "Every class ends with me feeling lighter and happier.", name: "Adult student" },
+    { body: "Traditional teaching with a modern, kind approach.", name: "Student" },
+    { body: "Go and watch one class. You will want to stay.", name: "Student" },
   ],
 };
 

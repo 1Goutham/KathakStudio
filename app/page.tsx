@@ -7,6 +7,8 @@ import PointerLight from "@/components/PointerLight";
 import Motion from "@/components/Motion";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
+import Gallery from "@/components/Gallery";
+import ReviewsMarquee from "@/components/ReviewsMarquee";
 import Split, { wordCount } from "@/components/Split";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Mandala, Divider } from "@/components/Motif";
@@ -201,52 +203,15 @@ export default function Home() {
           </div>
         </section>
 
+        <Gallery />
+
         {/* VOICES */}
-        <section id="voices" className="section" data-motif="ghungroo">
+        <section id="voices" className="section voices" data-motif="jaali">
           <div className="container">
             <SectionHead eyebrow={voices.eyebrow} lead={voices.titleLead} accent={voices.titleAccent} />
-
-            <h3 className="sub-head">Featured Video Stories</h3>
-            <div className="grid-3">
-              {voices.videos.map((v, i) => (
-                <Box key={i} className="video-card">
-                  <div className="video-thumb" style={{ backgroundImage: `url(${v.image})` }}>
-                    <span className="play" aria-hidden="true">▶</span>
-                    <span className="duration">{v.duration}</span>
-                  </div>
-                  <div className="video-body">
-                    <p>&ldquo;{v.quote}&rdquo;</p>
-                    <strong>{v.name}</strong>
-                    <span>{v.meta}</span>
-                  </div>
-                </Box>
-              ))}
-            </div>
-
-            <h3 className="sub-head">Student Reflections</h3>
-            <div className="grid-2">
-              {voices.reflections.map((r, i) => (
-                <Box key={i} className="reflection">
-                  <p>{r.body}</p>
-                  <div className="who"><strong>{r.name}</strong><span>{r.meta}</span></div>
-                </Box>
-              ))}
-            </div>
-
-            <h3 className="sub-head">Google Reviews <span className="rating">5.0 ★★★★★</span></h3>
-            <div className="grid-3">
-              {voices.reviews.map((r, i) => (
-                <Box key={i} className="review">
-                  <div className="review-top">
-                    <span className="avatar">{r.initial}</span>
-                    <span className="stars">★★★★★</span>
-                  </div>
-                  <p>&ldquo;{r.body}&rdquo;</p>
-                  <strong>{r.name}</strong>
-                </Box>
-              ))}
-            </div>
+            <Box className="rv-summary"><span className="rv-stars">★★★★★</span> {voices.summary}</Box>
           </div>
+          <ReviewsMarquee />
         </section>
 
         {/* OBSERVE */}

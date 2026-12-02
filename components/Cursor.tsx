@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 /**
  * Gold cursor set.
  *  default   a single polished gold sphere
- *  link      target ring with ticks spins in around the sphere
+ *  link      the sphere swells inside a soft gold halo
  *  click     sunburst rays burst from the click point
  *  hold      concentric rings open out while the button is down
  *  statue    ←•→ arrows; while dragging they lean into the turn
@@ -162,25 +162,17 @@ export default function Cursor() {
             <stop offset=".7" stopColor="#c48a2c" />
             <stop offset="1" stopColor="#8a5814" />
           </linearGradient>
-          {/* target ring with ticks */}
-          <g id="cs-target">
-            <circle cx="0" cy="0" r="21" />
-            {Array.from({ length: 8 }, (_, i) => {
-              const a = (i * Math.PI) / 4, r1 = i % 2 ? 17.5 : 16, r2 = i % 2 ? 24.5 : 27;
-              return <line key={i} x1={Math.cos(a) * r1} y1={Math.sin(a) * r1} x2={Math.cos(a) * r2} y2={Math.sin(a) * r2} />;
-            })}
-          </g>
           {/* concentric rings */}
-          <g id="cs-ring1"><circle cx="0" cy="0" r="17" /></g>
-          <g id="cs-ring2"><circle cx="0" cy="0" r="24" /></g>
-          <g id="cs-ring3"><circle cx="0" cy="0" r="31" /></g>
+          <g id="cs-ring1"><circle cx="0" cy="0" r="11" /></g>
+          <g id="cs-ring2"><circle cx="0" cy="0" r="15.5" /></g>
+          <g id="cs-ring3"><circle cx="0" cy="0" r="20" /></g>
           {/* arrows */}
-          <g id="cs-arrow-r"><path d="M14 0 H28 M22 -5 L29 0 L22 5" /></g>
-          <g id="cs-arrow-l"><path d="M-14 0 H-28 M-22 -5 L-29 0 L-22 5" /></g>
+          <g id="cs-arrow-r"><path d="M10 0 H20 M15.5 -3.6 L20.5 0 L15.5 3.6" /></g>
+          <g id="cs-arrow-l"><path d="M-10 0 H-20 M-15.5 -3.6 L-20.5 0 L-15.5 3.6" /></g>
           {/* I-beam */}
-          <g id="cs-ibeam"><path d="M0 -11 V11 M-5 -12 C -2 -12, -1 -11, 0 -10 C 1 -11, 2 -12, 5 -12 M-5 12 C -2 12, -1 11, 0 10 C 1 11, 2 12, 5 12" /></g>
+          <g id="cs-ibeam"><path d="M0 -9 V9 M-4 -10 C -1.6 -10, -.8 -9.2, 0 -8.4 C .8 -9.2, 1.6 -10, 4 -10 M-4 10 C -1.6 10, -.8 9.2, 0 8.4 C .8 9.2, 1.6 10, 4 10" /></g>
           {/* prohibition */}
-          <g id="cs-no"><circle cx="0" cy="0" r="12" /><path d="M-8.5 -8.5 L8.5 8.5" /></g>
+          <g id="cs-no"><circle cx="0" cy="0" r="9" /><path d="M-6.4 -6.4 L6.4 6.4" /></g>
         </defs>
       </svg>
 
@@ -192,7 +184,7 @@ export default function Cursor() {
       ))}
 
       <div ref={main} className="c-pos c-main">
-        <svg className="c-svg c-target" viewBox="-34 -34 68 68"><Tube id="cs-target" /></svg>
+        <span className="c-halo" />
         <svg className="c-svg c-rings" viewBox="-34 -34 68 68">
           <g className="r1"><Tube id="cs-ring1" /></g>
           <g className="r2"><Tube id="cs-ring2" /></g>
@@ -204,7 +196,7 @@ export default function Cursor() {
         </svg>
         <svg className="c-svg c-ibeam" viewBox="-34 -34 68 68"><Tube id="cs-ibeam" /></svg>
         <svg className="c-svg c-no" viewBox="-34 -34 68 68"><Tube id="cs-no" /></svg>
-        <span className="gs c-core" style={{ "--s": "15px" } as React.CSSProperties} />
+        <span className="gs c-core" style={{ "--s": "11px" } as React.CSSProperties} />
       </div>
     </div>
   );

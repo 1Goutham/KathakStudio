@@ -17,9 +17,7 @@ export default function Header() {
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-logo" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo-light" src="/logo-light-160.png" srcSet="/logo-light-160.png 1x, /logo-light-480.png 3x" alt="" width={52} height={52} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="logo-ink" src="/logo-ink-160.png" srcSet="/logo-ink-160.png 1x, /logo-ink-480.png 3x" alt="" width={52} height={52} />
+            <img src="/logo-mark-168.png" alt="" width={52} height={52} />
           </span>
           <span className="brand-text">
             <span className="brand-name">{site.name}</span>

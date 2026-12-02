@@ -9,10 +9,10 @@ const GROUPS: Record<string, string> = {
   fade: [
     ".eyebrow", ".lede", ".prose", ".outro", ".welcome", ".hero-body", ".hero-ctas", ".sub-head", ".pull",
     ".creds li", ".badge", ".checks li", ".next-steps h3", ".next-steps li", ".footer-quote p", ".footer-col", ".heritage-quote",
-    ".chapter", ".note", ".stat", ".t-card", ".guru h2",
+    ".chapter", ".note", ".stat", ".t-card", ".guru h2", ".rv-summary",
   ].join(","),
   mask: [
-    ".pillar", ".ritual", ".life-card", ".video-card", ".reflection", ".review", ".observe-card",
+    ".pillar", ".ritual", ".life-card", ".observe-card",
     ".form-card", ".portrait-frame",
   ].join(","),
 };

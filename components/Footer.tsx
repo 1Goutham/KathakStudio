@@ -73,7 +73,7 @@ export default function Footer() {
         <div className="footer-col footer-brand">
           <a href="#top" className="footer-logo" aria-label={`${site.fullName}, back to top`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-light-480.png" alt="" width={96} height={96} />
+            <img src="/logo-badge-288.png" alt="" width={96} height={96} />
           </a>
           <p className="footer-tag">{footer.tagline}</p>
           <div className="footer-social">
