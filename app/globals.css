@@ -793,9 +793,21 @@ html.lb-open { overflow: hidden; }
 .footer-love .footer-maker .arrow { display: inline-block; color: var(--gold-soft); transition: transform .45s var(--ease-out); }
 .footer-maker:hover strong { color: var(--gold-soft); background-size: 100% 1px; }
 .footer-maker:hover .arrow { transform: translate(2px, -2px); }
-.footer-love .footer-maker-tip { position: absolute; left: 50%; bottom: calc(100% + 10px); translate: -50% 4px; padding: 5px 10px; border-radius: 999px; background: var(--gold); color: #1c0609;
-  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s ease, translate .45s var(--ease-out); }
-.footer-love .footer-maker:hover .footer-maker-tip, .footer-love .footer-maker:focus-visible .footer-maker-tip { opacity: 1; translate: -50% 0; }
+.footer-love .footer-maker-tip {
+  position: absolute; left: 50%; bottom: calc(100% + 9px); display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px 3px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  font-size: .56rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; line-height: 1.4; color: #2a0b0f;
+  background: linear-gradient(100deg, transparent 35%, rgba(255, 250, 235, .8) 50%, transparent 65%) 130% 0 / 250% 100% no-repeat, linear-gradient(135deg, #f3d495, #c99a45 60%, #b5823a);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 245, 220, .6);
+  opacity: 0; transform: translate(-50%, 6px) scale(.85); transform-origin: 50% 100%;
+  transition: opacity .25s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1), background-position 0s;
+}
+.footer-love .footer-maker-tip svg { flex: none; }
+/* pointer */
+.footer-love .footer-maker-tip::before { content: ""; position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; margin-left: -3px; background: #c4924a; transform: rotate(45deg); z-index: -1; }
+/* one sheen sweep as it appears */
+.footer-love .footer-maker:hover .footer-maker-tip, .footer-love .footer-maker:focus-visible .footer-maker-tip { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.footer-love .footer-maker:hover .footer-maker-tip, .footer-love .footer-maker:focus-visible .footer-maker-tip { background-position: -30% 0, 0 0; transition: opacity .25s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1), background-position 1s var(--ease-out) .12s; }
 @media (max-width: 860px) {
   .footer-bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer-bottom > p:first-child, .footer-bottom .to-top { justify-self: center; }
