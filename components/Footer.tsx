@@ -114,17 +114,15 @@ export default function Footer() {
 
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} {site.fullName}. All rights reserved.</p>
-        <div className="footer-credit">
-          <p className="footer-love">Crafted with <span aria-label="love">♥</span> by <strong>{credit.name}</strong></p>
-          {credit.whatsapp && (
-            <p className="footer-hire">
-              Like this website?{" "}
-              <a href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer">
-                Let&apos;s build yours <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          )}
-        </div>
+        <p className="footer-love">
+          Crafted with <span className="heart" aria-label="love">♥</span> by{" "}
+          {credit.whatsapp ? (
+            <a className="footer-maker" href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer" aria-label={`${credit.name}: chat on WhatsApp about building your website`}>
+              <strong>{credit.name}</strong> <span className="arrow" aria-hidden="true">↗</span>
+              <span className="footer-maker-tip" aria-hidden="true">Let&apos;s build yours</span>
+            </a>
+          ) : <strong>{credit.name}</strong>}
+        </p>
         <a href="#top" className="to-top" aria-label="Back to top">
           <span className="to-top-ring" ref={ring}>
             <svg viewBox="0 0 100 100" aria-hidden="true">
