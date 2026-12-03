@@ -115,19 +115,13 @@ export default function Footer() {
       <div className="container footer-bottom">
         <p>© {new Date().getFullYear()} {site.fullName}. All rights reserved.</p>
         <div className="footer-credit">
-          <p className="footer-love">Designed &amp; crafted with <span aria-label="love">♥</span> by <strong>{credit.name}</strong></p>
-          {(credit.whatsapp || credit.email || credit.website) && (
-            <p className="footer-credit-contact">
-              <span>Want a website like this?</span>
-              {credit.whatsapp && (
-                <a href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              )}
-              {credit.email && (
-                <a href={`mailto:${credit.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(credit.message)}`}>{credit.email}</a>
-              )}
-              {credit.website && (
-                <a href={credit.website.startsWith("http") ? credit.website : `https://${credit.website}`} target="_blank" rel="noopener noreferrer">{credit.website.replace(/^https?:\/\//, "")}</a>
-              )}
+          <p className="footer-love">Crafted with <span aria-label="love">♥</span> by <strong>{credit.name}</strong></p>
+          {credit.whatsapp && (
+            <p className="footer-hire">
+              Like this website?{" "}
+              <a href={`https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(credit.message)}`} target="_blank" rel="noopener noreferrer">
+                Let&apos;s build yours <span aria-hidden="true">↗</span>
+              </a>
             </p>
           )}
         </div>

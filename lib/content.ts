@@ -268,14 +268,13 @@ export const begin = {
 
 export const footer = {
   quote: "Come to learn, to reconnect with heritage, or simply to find your place. The door is open.",
-  // Site credit + contact for website enquiries. Fill any of whatsapp / email / website;
-  // only the filled ones appear in the footer. WhatsApp: country code, no + (e.g. "919xxxxxxxxx").
+  // Site credit + freelance contact (WhatsApp: country code, no +). Email / website are optional.
   credit: {
-    name: "Keerthana and team",
-    whatsapp: "",
+    name: "Keerthana & team",
+    whatsapp: "918148562853",
     email: "",
     website: "",
-    message: "Hi Keerthana! I came across the Tribhang website you designed and loved it. I have an idea and would like your help with web development or a digital product. Could we have a quick chat?",
+    message: "Hi Keerthana! I saw the Tribhang website you designed and loved it. I'd like to talk about a website or digital product for my work. Could we have a quick chat?",
   },
   tagline: "Awakening the spirit through sacred steps. A space where Kathak becomes a journey of reflection, growth and belonging.",
 };
