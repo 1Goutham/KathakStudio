@@ -13,7 +13,7 @@ npm run build && npm start
 ## Structure
 
 - `lib/content.ts`: **all copy** (hero, pillars, guru bio, journey, rituals, heritage, testimonials, contact details). Edit here.
-- `app/page.tsx`: page sections, in order: Hero → Invitation → Three Pillars → Guru → Journey → Rituals → Heritage → Life at Tribhang → Studio journal (photo timeline) → Voices (scrolling Google reviews) → Observe a Class → Begin Your Journey (form) → Footer.
+- `app/page.tsx`: page sections, in order: Hero → Invitation → Three Pillars → Guru → Journey → Rituals → Heritage → Life at Tribhang → Studio journal (photo gallery) → Voices (scrolling Google reviews) → Observe a Class → Begin Your Journey (form) → Footer.
 - `app/globals.css`: design system (maroon / gold / ivory palette, Cormorant Garamond + Jost).
 - `components/Statue3D.tsx`: WebGL2 Nataraja in the hero. A dense mesh is displaced by a 16-bit depth map and lit with a normal map, baked AO, a cursor-driven key light, Fresnel rim and a studio environment reflected off the gold. Pointer tilts, drag turns (with flick inertia), hover dollies in, scroll moves the camera. It forms out of gold dust on load (a grainy front rises and sheds lit grains, tumbling chips and powder) and crumbles into falling sand as you scroll away, re-forming when you return. Falls back to the flat image without WebGL2.
 - `scripts/build_depth.py`: regenerates `public/nataraja-depth.png` and `public/nataraja-normal.webp` from the cut-out (models flame halo, torus ring, rounded figure, pedestal). Run it again if you swap the statue image.
@@ -24,7 +24,7 @@ npm run build && npm start
 - `components/Footer.tsx`: closing quote, logo, navigation, address, contact, the cursor-lit giant wordmark and the back-to-top ring.
 - Logos: `public/logo-mark-*.png` (nav badge: the dancer on an ivory disc, legible at small sizes) and `public/logo-badge-288.png` (full logo on an ivory disc, footer).
 - Section backgrounds: each light section carries `data-motif` (lotus, mandala, kolam, paisley, rangoli, ghungroo, prabha, padma); the line-art SVGs live in `app/globals.css` and are drawn by `scripts/build_motifs.py`.
-- `components/Gallery.tsx`: pinned horizontal photo timeline (chapters, counter, parallax, lightbox). Photos are Pexels placeholders in `lib/content.ts` → `gallery.items`; swap in the studio's own.
+- `components/Gallery.tsx`: studio journal: a cinematic opener (the first photo opens from an inset to full screen with scroll) and a three-column drifting collage with unmask reveals, hover captions and a lightbox (arrows, keyboard, swipe). Photos live in `public/gallery/gNN-{640,1280,2000}.webp`; captions and order in `lib/content.ts` → `gallery.items`.
 - `components/ReviewsMarquee.tsx`: two rows of reviews drifting in opposite directions (scroll gives a push, hover pauses). Reviews in `lib/content.ts` → `voices.reviews` are placeholders: replace with the real Google reviews.
 - `components/GuruPortrait.tsx`: Guru portrait (cut-out `public/guru-ishvarya.webp`) framed waist-up in a temple arch with a flame-ring halo behind her head, a staged reveal and pointer depth.
 - `components/` also has `Header`, `EnquiryForm` (opens WhatsApp with the enquiry ready to send), `Motif` (SVG mandala).
