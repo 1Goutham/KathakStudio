@@ -86,10 +86,12 @@ export default function Cursor() {
       const disabled = !!n?.closest(DISABLED);
       const text = !disabled && !!n?.closest(TEXT);
       const statue = !disabled && !text && !!n?.closest(".statue");
+      const pan = !disabled && !text && !statue && !!n?.closest(".gal-board");
       set("is-disabled", disabled);
       set("is-text", text);
       set("is-statue", statue);
-      set("is-link", !disabled && !text && !statue && !!n?.closest(LINK));
+      set("is-pan", pan);
+      set("is-link", !disabled && !text && !statue && !pan && !!n?.closest(LINK));
     };
 
     const onMove = (e: PointerEvent) => {
@@ -169,6 +171,8 @@ export default function Cursor() {
           {/* arrows */}
           <g id="cs-arrow-r"><path d="M10 0 H20 M15.5 -3.6 L20.5 0 L15.5 3.6" /></g>
           <g id="cs-arrow-l"><path d="M-10 0 H-20 M-15.5 -3.6 L-20.5 0 L-15.5 3.6" /></g>
+          <g id="cs-arrow-u"><path d="M0 -10 V-20 M-3.6 -15.5 L0 -20.5 L3.6 -15.5" /></g>
+          <g id="cs-arrow-d"><path d="M0 10 V20 M-3.6 15.5 L0 20.5 L3.6 15.5" /></g>
           {/* I-beam */}
           <g id="cs-ibeam"><path d="M0 -9 V9 M-4 -10 C -1.6 -10, -.8 -9.2, 0 -8.4 C .8 -9.2, 1.6 -10, 4 -10 M-4 10 C -1.6 10, -.8 9.2, 0 8.4 C .8 9.2, 1.6 10, 4 10" /></g>
           {/* prohibition */}
@@ -193,6 +197,12 @@ export default function Cursor() {
         <svg className="c-svg c-arrows" viewBox="-34 -34 68 68">
           <g className="ar"><Tube id="cs-arrow-r" /></g>
           <g className="al"><Tube id="cs-arrow-l" /></g>
+        </svg>
+        <svg className="c-svg c-pan" viewBox="-34 -34 68 68">
+          <g className="pr"><Tube id="cs-arrow-r" /></g>
+          <g className="pl"><Tube id="cs-arrow-l" /></g>
+          <g className="pu"><Tube id="cs-arrow-u" /></g>
+          <g className="pd"><Tube id="cs-arrow-d" /></g>
         </svg>
         <svg className="c-svg c-ibeam" viewBox="-34 -34 68 68"><Tube id="cs-ibeam" /></svg>
         <svg className="c-svg c-no" viewBox="-34 -34 68 68"><Tube id="cs-no" /></svg>
