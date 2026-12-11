@@ -2,16 +2,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Guru portrait: the cut-out sits inside a temple arch while her head and the
- * microphone break out over its top edge (two aligned layers: one clipped to the
- * arch, one unclipped but masked to the top band). A ring of flames turns behind
- * her head, echoing the Nataraja's prabha.
+ * Guru portrait: the cut-out is framed waist-up inside a temple arch over a warm
+ * backdrop, with the photo's own edges kept outside the arch. A ring of flames sits
+ * behind her head like the Nataraja's prabha and turns gently with scroll.
  *
- * Reveal (once, when in view): arch outline draws -> arch fills from below ->
+ * Reveal (once, when in view): gold outline rises -> arch fills from below ->
  * flame ring turns in -> she rises into the frame -> name tag slides in.
  * Afterwards the pointer adds gentle depth: figure and background drift apart.
  */
-const ARCH = "M2 98 V40 A48 38 0 0 1 98 40 V98 Z"; // viewBox 0 0 100 100, stretched to the frame
 
 export default function GuruPortrait({ name, role }: { name: string; role: string }) {
   const stage = useRef<HTMLDivElement>(null);
@@ -66,17 +64,11 @@ export default function GuruPortrait({ name, role }: { name: string; role: strin
           ))}
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="g-fig g-fig-in" src="/guru-ishvarya.webp" alt={`${name}, founder of Tribhang, speaking at a studio gathering`} width={711} height={1100} />
+        <img className="g-fig g-fig-in" src="/guru-ishvarya.webp" alt={`${name}, founder of Tribhang, speaking at a studio gathering`} width={1006} height={1557} />
       </div>
 
-      {/* head and microphone break out over the arch */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="g-fig g-fig-out" src="/guru-ishvarya.webp" alt="" aria-hidden="true" width={711} height={1100} />
-
-      {/* the arch outline draws itself */}
-      <svg className="g-arch-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d={ARCH} pathLength={1} />
-      </svg>
+      {/* gold outline, offset evenly around the arch */}
+      <div className="g-frame" aria-hidden="true" />
 
       <div className="g-tag">
         <span className="g-tag-name">{name}</span>
