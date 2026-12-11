@@ -1,169 +1,92 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { gallery } from "@/lib/content";
-import Split, { wordCount } from "./Split";
 
 /**
- * Studio journal: one compact screen holding every photo on a loose board.
- *  - Drag (or swipe sideways / two-finger scroll horizontally) to wander; momentum
- *    and soft edges. Photos sit at slightly different depths, so panning has parallax.
- *  - Darkroom reveal: prints develop from dark, blurred and colourless, rippling
- *    out from the centre the first time the board comes into view.
- *  - Hover lifts one photo and dims the rest; click opens it full screen
- *    (arrows, keyboard, swipe).
+ * "Studio journal": a horizontal photo timeline driven by vertical scroll.
+ * The section pins while its track slides sideways; photos unmask as they arrive,
+ * drift inside their frames (parallax), and open in a lightbox. A HUD shows the
+ * current chapter, a running counter and the timeline's progress.
  */
-type Item = (typeof gallery.items)[number];
-type Spot = { left: number; top: number; w: number; h: number; depth: number };
+
+// sizes in --u units (≈ vh, capped on wide-but-short screens); y is the drop from the top line
+const LAYOUT = [
+  { h: 46, ar: 0.78, y: 4 }, { h: 28, ar: 1.3, y: 38 }, { h: 36, ar: 0.8, y: 0 },
+  { h: 50, ar: 0.74, y: 12 }, { h: 26, ar: 1.05, y: 2 }, { h: 34, ar: 1.35, y: 34 },
+];
+const ACCENTS = new Set([1, 4, 7, 10]);
 const pad = (n: number) => String(n).padStart(2, "0");
 const srcSet = (b: string) => `${b}-640.webp 640w, ${b}-1280.webp 1280w, ${b}-2000.webp 2000w`;
-const COLS = 6;
-const STAGGER = [0.1, 0.55, 0.25, 0.7, 0.05, 0.45];
-const DEPTH = [1, 0.975, 1.02, 0.985, 1.03, 0.97, 1.01, 0.98, 1.025, 0.99, 0.965, 1.015, 0.98, 1.025, 0.975, 1.005, 0.99, 1.02];
-
-function layout(items: readonly Item[], vw: number) {
-  const colW = Math.round(Math.min(320, Math.max(170, vw * 0.21)));
-  const gap = Math.round(colW * 0.2);
-  const padX = Math.round(colW * 0.5), padY = Math.round(colW * 0.4);
-  const heights = STAGGER.map((s) => padY + s * colW);
-  const spots: Spot[] = items.map((it, i) => {
-    const c = heights.indexOf(Math.min(...heights));
-    const h = Math.round(colW * (it.h > it.w ? 1.32 : 0.74));
-    const spot = { left: padX + c * (colW + gap), top: Math.round(heights[c]), w: colW, h, depth: DEPTH[i % DEPTH.length] };
-    heights[c] += h + gap;
-    return spot;
-  });
-  return { spots, width: padX * 2 + COLS * colW + (COLS - 1) * gap, height: Math.round(Math.max(...heights) + padY) };
-}
 
 export default function Gallery() {
-  const items = gallery.items as readonly Item[];
-  const boardRef = useRef<HTMLDivElement>(null);
-  const [vw, setVw] = useState(1440);
-  const board = useMemo(() => layout(items, vw), [items, vw]);
+  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const counter = useRef<HTMLSpanElement>(null);
+  const chapterEl = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const dragged = useRef(false);
-  const api = useRef<{ focus: (i: number) => void } | null>(null);
+  const items = gallery.items;
 
   useEffect(() => {
-    const onResize = () => setVw(window.innerWidth);
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    const el = boardRef.current!;
+    const sec = section.current!, tr = track.current!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const photos = Array.from(el.querySelectorAll<HTMLElement>(".ph"));
-    const s = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0 };
-    let settleTimer = 0;
-    let bw = 0, bh = 0, raf = 0, dragging = false, last = { x: 0, y: 0, t: 0 }, start = { x: 0, y: 0 };
+    let trackW = 0, vw = 0, vh = 0, top = 0, cur = 0, raf = 0, visible = false;
+    let figs: { el: HTMLElement; img: HTMLElement | null; left: number; w: number; speed: number; idx: number }[] = [];
 
-    const bounds = () => ({ minX: Math.min(0, bw - board.width), minY: Math.min(0, bh - board.height) });
-    const clampSoft = (v: number, min: number, max: number) => (v > max ? max + (v - max) * 0.35 : v < min ? min + (v - min) * 0.35 : v);
     const measure = () => {
-      bw = el.clientWidth; bh = el.clientHeight;
-      const b = bounds();
-      s.tx = s.x = b.minX / 2; s.ty = s.y = b.minY / 2;   // start centred
-      paint();
+      vw = window.innerWidth; vh = window.innerHeight;
+      trackW = tr.scrollWidth;
+      // the track moves ~1.5x faster than the page scrolls, so the pinned stretch stays short
+      sec.style.height = `${Math.max(vh, (trackW - vw) / 1.5 + vh)}px`;
+      top = sec.getBoundingClientRect().top + window.scrollY;
+      figs = Array.from(tr.querySelectorAll<HTMLElement>("[data-par]")).map((el) => ({
+        el, img: el.querySelector<HTMLElement>("img"), left: el.offsetLeft, w: el.offsetWidth,
+        speed: Number(el.dataset.par), idx: Number(el.dataset.idx ?? -1),
+      }));
     };
-    const paint = () => {
-      photos.forEach((p, i) => {
-        const d = board.spots[i]?.depth ?? 1;
-        p.style.transform = `translate3d(${(s.x * d).toFixed(1)}px, ${(s.y * d).toFixed(1)}px, 0)`;
-      });
-    };
-    const loop = () => {
-      const b = bounds();
-      if (!dragging) {
-        s.tx += s.vx; s.ty += s.vy; s.vx *= 0.92; s.vy *= 0.92;
-        // spring back inside the edges
-        if (s.tx > 0) s.tx += (0 - s.tx) * 0.15; if (s.tx < b.minX) s.tx += (b.minX - s.tx) * 0.15;
-        if (s.ty > 0) s.ty += (0 - s.ty) * 0.15; if (s.ty < b.minY) s.ty += (b.minY - s.ty) * 0.15;
+
+    const frame = () => {
+      const max = Math.max(1, sec.offsetHeight - vh);
+      const p = Math.min(1, Math.max(0, (window.scrollY - top) / max));
+      const target = -p * Math.max(0, trackW - vw);
+      cur = reduce ? target : cur + (target - cur) * 0.14;
+      tr.style.transform = `translate3d(${cur.toFixed(2)}px, 0, 0)`;
+      sec.style.setProperty("--gp", p.toFixed(4));
+
+      let best = -1, bestD = Infinity;
+      for (const f of figs) {
+        const left = f.left + cur, center = left + f.w / 2;
+        if (left < vw * 0.94) f.el.classList.add("is-in");
+        if (!reduce) {
+          const off = (center - vw / 2) * f.speed;
+          if (f.img) f.img.style.transform = `translate3d(${(-off).toFixed(1)}px, 0, 0) scale(1.14)`;
+          else f.el.style.transform = `translate3d(${off.toFixed(1)}px, 0, 0)`;
+        }
+        if (f.idx >= 0) { const d = Math.abs(center - vw * 0.5); if (d < bestD) { bestD = d; best = f.idx; } }
       }
-      const k = reduce ? 1 : 0.2;
-      s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k;
-      paint();
-      const moving = dragging || Math.abs(s.vx) + Math.abs(s.vy) > 0.05 || Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.3;
-      raf = moving ? requestAnimationFrame(loop) : 0;
+      if (best >= 0) {
+        if (counter.current) counter.current.textContent = pad(best + 1);
+        if (chapterEl.current) chapterEl.current.textContent = items[best].chapter;
+      }
+      const settled = Math.abs(target - cur) < 0.3;
+      raf = visible && !settled ? requestAnimationFrame(frame) : 0;
     };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
 
-    const onDown = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      dragging = true; dragged.current = false;
-      start = { x: e.clientX, y: e.clientY };
-      last = { x: e.clientX, y: e.clientY, t: performance.now() };
-      s.vx = s.vy = 0;
-      el.classList.add("is-dragging");
-      kick();
-    };
-    const onMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - last.x, dy = e.pointerType === "mouse" ? e.clientY - last.y : 0;
-      if (Math.abs(e.clientX - start.x) + Math.abs(e.clientY - start.y) > 6) { dragged.current = true; el.classList.add("was-dragged"); }
-      const b = bounds();
-      s.tx = clampSoft(s.tx + dx, b.minX, 0); s.ty = clampSoft(s.ty + dy, b.minY, 0);
-      const now = performance.now(), dt = Math.max(now - last.t, 1);
-      s.vx = (dx / dt) * 16; s.vy = (dy / dt) * 16;
-      last = { x: e.clientX, y: e.clientY, t: now };
-    };
-    const onUp = () => {
-      if (!dragging) return;
-      dragging = false; el.classList.remove("is-dragging");
-      kick();
-    };
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;   // vertical wheel keeps scrolling the page
-      e.preventDefault();
-      const b = bounds();
-      s.tx = Math.min(0, Math.max(b.minX, s.tx - e.deltaX)); kick();
-    };
-    api.current = {
-      focus: (i) => {
-        const sp = board.spots[i]; if (!sp) return;
-        const b = bounds();
-        s.tx = Math.min(0, Math.max(b.minX, bw / 2 - (sp.left + sp.w / 2)));
-        s.ty = Math.min(0, Math.max(b.minY, bh / 2 - (sp.top + sp.h / 2)));
-        kick();
-      },
-    };
+    measure(); frame();
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; kick(); }, { rootMargin: "200px 0px" });
+    // the floating WhatsApp button steps aside while the journal is pinned
+    const pin = new IntersectionObserver(([e]) => document.documentElement.classList.toggle("gallery-in", e.isIntersecting), { rootMargin: "-40% 0px -40% 0px" });
+    pin.observe(sec);
+    io.observe(sec);
+    const onResize = () => { measure(); kick(); };
+    const ro = new ResizeObserver(onResize); ro.observe(tr);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", kick, { passive: true });
+    return () => { io.disconnect(); pin.disconnect(); document.documentElement.classList.remove("gallery-in"); ro.disconnect(); cancelAnimationFrame(raf); window.removeEventListener("resize", onResize); window.removeEventListener("scroll", kick); };
+  }, [items]);
 
-    // darkroom reveal: develop outward from the centre of the view
-    const develop = () => {
-      const cx = bw / 2 - s.x, cy = bh / 2 - s.y;
-      photos.forEach((p, i) => {
-        const sp = board.spots[i]; if (!sp) return;
-        const dist = Math.hypot(sp.left + sp.w / 2 - cx, sp.top + sp.h / 2 - cy);
-        p.style.setProperty("--dl", `${Math.round(dist * 0.9)}ms`);
-      });
-      el.classList.add("is-developed");
-      // once every print has developed, switch to the quick hover timing
-      const maxDelay = Math.max(0, ...photos.map((p) => parseInt(p.style.getPropertyValue("--dl")) || 0));
-      settleTimer = window.setTimeout(() => el.classList.add("is-settled"), maxDelay + 1900);
-    };
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { develop(); io.disconnect(); } }, { threshold: 0.35 });
-
-    measure();
-    if (reduce) el.classList.add("is-developed", "is-settled"); else io.observe(el);
-    const ro = new ResizeObserver(measure); ro.observe(el);
-    el.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); clearTimeout(settleTimer);
-      el.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
-      el.removeEventListener("wheel", onWheel);
-    };
-  }, [board]);
-
-  // lightbox
+  // lightbox keys
   const go = useCallback((d: number) => setOpen((o) => (o === null ? o : (o + d + items.length) % items.length)), [items.length]);
   useEffect(() => {
     if (open === null) return;
@@ -178,38 +101,61 @@ export default function Gallery() {
   }, [open, go]);
   const swipe = useRef<number | null>(null);
 
+  let lastChapter = "";
+  let chapterNo = 0;
   return (
-    <section id="gallery" className="gallery" aria-label="Photo gallery">
-      <div className="container gal-head">
-        <div>
-          <p className="eyebrow">{gallery.eyebrow}</p>
-          <h2 data-split>
-            <Split text={gallery.titleLead} /> <em><Split text={gallery.titleAccent} start={wordCount(gallery.titleLead)} /></em>
-          </h2>
-        </div>
-        <p className="gal-lede">{gallery.intro}</p>
-      </div>
+    <section id="gallery" className="gallery" ref={section} aria-label="Photo journal">
+      <div className="gal-sticky">
+        <div className="gal-track" ref={track}>
+          <div className="gal-intro" data-par="0.04">
+            <p className="eyebrow">{gallery.eyebrow}</p>
+            <h2>{gallery.titleLead}<em>{gallery.titleAccent}</em></h2>
+            <p className="gal-lede">{gallery.intro}</p>
+            <span className="gal-hint" aria-hidden="true"><i /> Keep scrolling</span>
+          </div>
 
-      <div className="gal-board" ref={boardRef} role="region" aria-label="Photo board. Drag to explore, or tab through the photos.">
-        {items.map((it, i) => {
-          const sp = board.spots[i];
-          return (
-            <button
-              key={i}
-              type="button"
-              className="ph"
-              style={{ left: sp.left, top: sp.top, width: sp.w, height: sp.h, zIndex: Math.round(sp.depth * 10) } as React.CSSProperties}
-              onClick={() => { if (!dragged.current) setOpen(i); }}
-              onFocus={() => api.current?.focus(i)}
-              aria-label={`Open photo ${i + 1} of ${items.length}`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${it.base}-640.webp`} srcSet={srcSet(it.base)} sizes="(max-width: 700px) 45vw, 22vw" alt={it.alt} loading="lazy" decoding="async" draggable={false} />
-              <span className="ph-num" aria-hidden="true">{pad(i + 1)}</span>
-            </button>
-          );
-        })}
-        <span className="gal-hint" aria-hidden="true">Drag to explore</span>
+          {items.map((it, i) => {
+            const L0 = LAYOUT[i % LAYOUT.length];
+            const portrait = it.h > it.w;
+            const L = { h: portrait ? L0.h : Math.round(L0.h * 0.78), ar: portrait ? 0.75 : 1.4, y: L0.y };
+            const newChapter = it.chapter !== lastChapter;
+            if (newChapter) { lastChapter = it.chapter; chapterNo++; }
+            return (
+              <Fragment key={i}>
+                {newChapter && (
+                  <div className="gal-chapter" data-par="0.03">
+                    <span>({pad(chapterNo)})</span>
+                    <b>{it.chapter}</b>
+                  </div>
+                )}
+                <figure
+                  className="gal-item"
+                  data-par="0.06"
+                  data-idx={i}
+                  style={{ "--h": L.h, "--ar": L.ar, "--y": L.y } as React.CSSProperties}
+                >
+                  <span className="gal-num">({pad(i + 1)})</span>
+                  <button type="button" className="gal-frame" onClick={() => setOpen(i)} aria-label={`Open photo ${i + 1} of ${items.length}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`${it.base}-1280.webp`} srcSet={srcSet(it.base)} sizes="(max-width: 700px) 70vw, 40vw" alt={it.alt} loading="lazy" decoding="async" draggable={false} />
+                  </button>
+                </figure>
+                {ACCENTS.has(i) && <span className={`gal-sq ${i % 2 ? "is-gold" : ""}`} data-par={i % 2 ? "-0.12" : "0.16"} style={{ "--y": (i * 13) % 56 } as React.CSSProperties} aria-hidden="true" />}
+              </Fragment>
+            );
+          })}
+
+          <div className="gal-outro" data-par="0.04">
+            <p>Your frame<br /><em>is waiting.</em></p>
+            <a className="btn" href="#observe">Observe a Class</a>
+          </div>
+        </div>
+
+        <div className="gal-hud" aria-hidden="true">
+          <span className="gal-hud-chapter" ref={chapterEl}>{items[0].chapter}</span>
+          <span className="gal-hud-bar"><i /></span>
+          <span className="gal-hud-count"><span ref={counter}>01</span> / {pad(items.length)}</span>
+        </div>
       </div>
 
       {open !== null && typeof document !== "undefined" && createPortal(
@@ -222,7 +168,7 @@ export default function Gallery() {
           <figure onClick={(e) => e.stopPropagation()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img key={open} src={`${items[open].base}-2000.webp`} alt={items[open].alt} draggable={false} />
-            <figcaption><span>{pad(open + 1)} / {pad(items.length)}</span></figcaption>
+            <figcaption><span>{pad(open + 1)} / {pad(items.length)}</span> {items[open].chapter}</figcaption>
           </figure>
           <button type="button" className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo">←</button>
           <button type="button" className="lb-btn lb-next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo">→</button>
