@@ -18,9 +18,9 @@ import {
   heritage, life, voices, observe, begin,
 } from "@/lib/content";
 
-function SectionHead({ eyebrow, lead, accent, tail, intro, light = false }: { eyebrow: string; lead: string; accent: string; tail?: string; intro?: string; light?: boolean }) {
+function SectionHead({ eyebrow, lead, accent, tail, intro, light = false, stack = false }: { eyebrow: string; lead: string; accent: string; tail?: string; intro?: string; light?: boolean; stack?: boolean }) {
   return (
-    <Box className={`section-head ${light ? "on-dark" : ""}`}>
+    <Box className={`section-head ${light ? "on-dark" : ""} ${stack ? "is-stacked" : ""}`}>
       <p className="eyebrow">{eyebrow}</p>
       <h2 data-split>
         <Split text={lead} /> <em><Split text={accent} start={wordCount(lead)} /></em>
@@ -47,7 +47,7 @@ export default function Home() {
         {/* INVITATION */}
         <section id="invitation" className="section paper" data-motif="lotus">
           <div className="container narrow">
-            <SectionHead eyebrow={invitation.eyebrow} lead={invitation.titleLead} accent={invitation.titleAccent} />
+            <SectionHead stack eyebrow={invitation.eyebrow} lead={invitation.titleLead} accent={invitation.titleAccent} />
             <Box><p className="prose center">{invitation.body}</p></Box>
             <div className="notes">
               {invitation.notes.map((n, i) => (

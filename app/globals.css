@@ -859,3 +859,83 @@ html.lb-open { overflow: hidden; }
   .footer-love { order: 1; }
   .footer-bottom .to-top { order: 3; }
 }
+
+/* ===================== Refinement pass: typography, rhythm, finishing ===================== */
+:root {
+  --gold-ink: #a06a28;                 /* deeper gold for small text on cream */
+  --body-ink: #5a463b;                 /* body copy on cream */
+  --body-ink-dark: #e2cfb8;            /* body copy on maroon */
+  --measure: 62ch;
+}
+
+/* type: kerning, ligatures, balanced headings, unorphaned paragraphs */
+html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; font-kerning: normal; }
+body { font-feature-settings: "kern", "liga"; }
+h1, h2, h3, h4, .pull, .welcome p, .heritage-quote p, .footer-quote p, .note-quote, .outro, .chapter-line { text-wrap: balance; }
+p, li, .lede, .prose { text-wrap: pretty; }
+h2 { letter-spacing: -.012em; line-height: 1.08; }
+h3 { letter-spacing: -.005em; }
+
+/* body copy: a touch heavier and darker for comfortable reading, on a sensible measure */
+.prose, .lede, .pillar p, .ritual p, .t-card p, .next-steps p, .note-meta, .gal-lede, .footer-tag, .checks li { font-weight: 400; }
+.section:not(.dark) .prose, .section:not(.dark) .lede, .pillar p:last-child, .ritual p:last-child, .t-card p, .next-steps p { color: var(--body-ink); }
+.dark .prose, .dark .lede { color: var(--body-ink-dark); }
+.prose { line-height: 1.78; max-width: var(--measure); }
+.lede { max-width: 56ch; line-height: 1.7; }
+
+/* small caps labels: deeper gold on cream so they read, same warmth */
+.section:not(.dark) .eyebrow, .section:not(.dark) .kicker, .section:not(.dark) .t-card .kicker, .next-steps .kicker { color: var(--gold-ink); }
+.eyebrow { font-size: .74rem; letter-spacing: .3em; }
+
+/* numbers line up wherever they count */
+.stat strong, .gal-hud-count, .num, .ph-num, .gal-num, .lightbox figcaption span { font-variant-numeric: lining-nums tabular-nums; }
+
+/* selection + keyboard focus, consistent everywhere */
+::selection { background: var(--maroon); color: #fbf1e2; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.btn:focus-visible { outline-offset: 4px; border-radius: 999px; }
+
+/* rhythm: one section spacing scale, one head spacing */
+.section { padding-block: clamp(84px, 10vw, 132px); }
+.section-head { margin-bottom: clamp(44px, 6vw, 72px); }
+.section-head .lede { margin-top: 2px; }
+
+/* header: tucks away while reading down, returns on scroll up */
+.header { transition: background .35s, padding .35s, box-shadow .35s, transform .5s var(--ease-out); }
+.header.is-tucked { transform: translateY(-105%); }
+
+/* WhatsApp button waits until the hero is behind you (keeps the headline clear on phones) */
+html:not(.past-hero) .wa-float { opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; }
+
+/* journey: cards interlock in a tighter zigzag on wide screens */
+@media (min-width: 961px) {
+  .t-step { padding-bottom: 28px; }
+  .t-step + .t-step { margin-top: -84px; }
+  .t-card { padding: 26px 30px; }
+}
+
+/* heritage: chapters out of focus stay readable; no dimming on phones */
+.chapter:not(.is-active) > * { opacity: .5; }
+@media (max-width: 960px) { .chapter:not(.is-active) > * { opacity: 1; } }
+
+/* invitation notes: calmer tilt */
+.note:nth-child(odd) { rotate: -.5deg; }
+.note:nth-child(even) { rotate: .5deg; }
+
+/* buttons: a little more presence and an even press */
+.btn { padding: 15px 30px; letter-spacing: .17em; }
+.btn:active { transform: scale(.975); }
+
+/* forms: calmer fields, clear focus */
+.form-card input, .form-card select, .form-card textarea { border-color: #e6d6bd; transition: border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+.form-card input:hover, .form-card select:hover, .form-card textarea:hover { border-color: #d7c09c; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .prose { line-height: 1.72; }
+  .section { padding-block: clamp(68px, 16vw, 96px); }
+}
+@media (prefers-reduced-motion: reduce) { .header { transition: background .35s, box-shadow .35s; } }
+
+/* Two-sentence headings: accent sentence sits on its own line */
+.section-head.is-stacked h2 em { display: block; margin-top: .06em; }

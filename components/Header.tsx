@@ -4,15 +4,25 @@ import { nav, site } from "@/lib/content";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
+    // the bar tucks away while reading downwards and returns on any upward scroll
+    let lastY = window.scrollY, raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY, dy = y - lastY;
+      setScrolled(y > 40);
+      if (Math.abs(dy) > 6) { setTucked(dy > 0 && y > 520); lastY = y; }
+      document.documentElement.classList.toggle("past-hero", y > window.innerHeight * 0.6);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`header ${scrolled ? "is-scrolled" : ""} ${tucked && !open ? "is-tucked" : ""} ${open ? "is-open" : ""}`}>
       <div className="container header-inner">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-logo" aria-hidden="true">
