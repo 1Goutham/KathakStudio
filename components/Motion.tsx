@@ -13,7 +13,7 @@ const GROUPS: Record<string, string> = {
   ].join(","),
   mask: [
     ".pillar", ".ritual", ".life-card", ".observe-card",
-    ".form-card", ".portrait-frame",
+    ".form-card",
   ].join(","),
 };
 

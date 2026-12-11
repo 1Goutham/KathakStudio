@@ -8,6 +8,7 @@ import Motion from "@/components/Motion";
 import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
+import GuruPortrait from "@/components/GuruPortrait";
 import ReviewsMarquee from "@/components/ReviewsMarquee";
 import Split, { wordCount } from "@/components/Split";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -87,13 +88,7 @@ export default function Home() {
           <Mandala className="bg-mandala" />
           <div className="container guru">
             <Box className="guru-portrait">
-              <div className="portrait-frame">
-                {/* Replace with a real portrait: put guru.jpg in /public and use <img src="/guru.jpg" /> */}
-                <div className="portrait-placeholder">
-                  <Mandala className="portrait-mandala" />
-                  <span>{guru.name}</span>
-                </div>
-              </div>
+              <GuruPortrait name={guru.name} role="Founder · Lucknow Gharana" />
               <div className="stats">
                 {guru.stats.map((s) => (
                   <div key={s.label} className="stat">

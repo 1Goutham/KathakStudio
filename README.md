@@ -26,6 +26,7 @@ npm run build && npm start
 - Section backgrounds: each light section carries `data-motif` (lotus, mandala, kolam, paisley, rangoli, ghungroo, prabha, padma); the line-art SVGs live in `app/globals.css` and are drawn by `scripts/build_motifs.py`.
 - `components/Gallery.tsx`: pinned horizontal photo timeline (chapters, counter, parallax, lightbox). Photos are Pexels placeholders in `lib/content.ts` → `gallery.items`; swap in the studio's own.
 - `components/ReviewsMarquee.tsx`: two rows of reviews drifting in opposite directions (scroll gives a push, hover pauses). Reviews in `lib/content.ts` → `voices.reviews` are placeholders: replace with the real Google reviews.
+- `components/GuruPortrait.tsx`: Guru portrait (cut-out `public/guru-ishvarya.webp`) in a temple arch with the head breaking out over it, a flame ring behind, a staged reveal and pointer depth.
 - `components/` also has `Header`, `EnquiryForm` (opens WhatsApp with the enquiry ready to send), `Motif` (SVG mandala).
 
 ## Before launch
