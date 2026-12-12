@@ -2,8 +2,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Guru portrait: the cut-out is framed waist-up inside a temple arch over a warm
- * backdrop, with the photo's own edges kept outside the arch. A ring of flames sits
+ * Guru portrait: a cut-out of her mid-turn, framed full-length inside a temple arch
+ * over a warm, softly lit backdrop. A ring of flames sits
  * behind her head like the Nataraja's prabha and turns gently with scroll.
  *
  * Reveal (once, when in view): gold outline rises -> arch fills from below ->
@@ -64,7 +64,7 @@ export default function GuruPortrait({ name, role }: { name: string; role: strin
           ))}
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="g-fig g-fig-in" src="/guru-ishvarya.webp" alt={`${name}, founder of Tribhang, speaking at a studio gathering`} width={1006} height={1557} />
+        <img className="g-fig g-fig-in" src="/guru-ishvarya-dance.webp" alt={`${name}, founder of Tribhang, mid-turn in a Kathak performance`} width={467} height={805} />
       </div>
 
       {/* gold outline, offset evenly around the arch */}

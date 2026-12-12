@@ -26,7 +26,7 @@ npm run build && npm start
 - Section backgrounds: each light section carries `data-motif` (lotus, mandala, kolam, paisley, rangoli, ghungroo, prabha, padma); the line-art SVGs live in `app/globals.css` and are drawn by `scripts/build_motifs.py`.
 - `components/Gallery.tsx`: studio journal: a pinned, horizontally scrolling album of studio photos in four chapters (Beginnings, Riyaz, Stage, Together) with numbered frames, unmask reveals, in-frame parallax, a progress HUD and a lightbox (arrows, keyboard, swipe). Photos live in `public/gallery/gNN-{640,1280,2000}.webp`; order, chapters and alt text in `lib/content.ts` → `gallery.items`.
 - `components/ReviewsMarquee.tsx`: two rows of reviews drifting in opposite directions (scroll gives a push, hover pauses). Reviews in `lib/content.ts` → `voices.reviews` are placeholders: replace with the real Google reviews.
-- `components/GuruPortrait.tsx`: Guru portrait (cut-out `public/guru-ishvarya.webp`) framed waist-up in a temple arch with a flame-ring halo behind her head, a staged reveal and pointer depth.
+- `components/GuruPortrait.tsx`: Guru portrait (cut-out `public/guru-ishvarya-dance.webp`, cleaned and warmed) framed full-length in a temple arch with a flame-ring halo behind her head, a staged reveal and pointer depth.
 - `components/` also has `Header`, `EnquiryForm` (opens WhatsApp with the enquiry ready to send), `Motif` (SVG mandala).
 
 ## Before launch
