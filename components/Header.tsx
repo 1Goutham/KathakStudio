@@ -24,15 +24,11 @@ export default function Header() {
   return (
     <header className={`header ${scrolled ? "is-scrolled" : ""} ${tucked && !open ? "is-tucked" : ""} ${open ? "is-open" : ""}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-logo" aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-mark-168.png" alt="" width={52} height={52} />
-          </span>
-          <span className="brand-text">
-            <span className="brand-name">{site.name}</span>
-            <span className="brand-sub">The Kathak Studio</span>
-          </span>
+        <a href="#top" className="brand" aria-label={`${site.name}, The Kathak Studio, back to top`} onClick={() => setOpen(false)}>
+          {/* eslint-disable @next/next/no-img-element */}
+          <img className="brand-wm brand-wm-dark" src="/logo-wordmark-dark-480.png" srcSet="/logo-wordmark-dark-480.png 480w, /logo-wordmark-dark-960.png 960w" sizes="(max-width: 760px) 160px, 210px" alt="" width={160} height={65} />
+          <img className="brand-wm brand-wm-light" src="/logo-wordmark-light-480.png" srcSet="/logo-wordmark-light-480.png 480w, /logo-wordmark-light-960.png 960w" sizes="(max-width: 760px) 160px, 210px" alt="" width={160} height={65} />
+          {/* eslint-enable @next/next/no-img-element */}
         </a>
         <nav className="nav" aria-label="Primary">
           {nav.map((n) => (
